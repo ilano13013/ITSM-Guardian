@@ -1,0 +1,44 @@
+{
+  "name": "itsm-guardian",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ITSM Guardian — Quality before escalation. Surcouche intelligente de prévention des non-conformités ITSM (extension Chrome/Edge MV3).",
+  "type": "module",
+  "scripts": {
+    "dev:simulator": "vite --config vite.simulator.config.ts",
+    "build": "npm run typecheck && npm run build:pages && npm run build:content && npm run build:simulator && node scripts/postbuild.mjs",
+    "build:pages": "vite build --config vite.config.ts",
+    "build:content": "vite build --config vite.content.config.ts",
+    "build:simulator": "vite build --config vite.simulator.config.ts",
+    "simulator": "vite preview --config vite.simulator.config.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test --trace off",
+    "icons": "node scripts/generate-icons.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "lucide-react": "^1.93.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.4",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.7.1",
+    "jsdom": "^31.3.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}

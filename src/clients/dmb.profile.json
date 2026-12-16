@@ -1,0 +1,1848 @@
+{
+  "schemaVersion": 1,
+  "id": "dmb",
+  "code": "DMB",
+  "name": "Demathieu Bard",
+  "itsm": "easyvista",
+  "language": "fr",
+  "status": "pilot",
+  "enabled": true,
+  "urlPatterns": [
+    "http://127.0.0.1:5175/*",
+    "http://localhost:5175/*"
+  ],
+  "features": {
+    "preEscalationControl": true,
+    "qualificationAssistant": true,
+    "classification": true,
+    "writingAssistant": true
+  },
+  "enforcementMode": "observation",
+  "unverifiablePolicy": "block",
+  "classification": {
+    "requireConfirmationOnMismatch": true,
+    "mismatchThreshold": 55,
+    "extraSignals": []
+  },
+  "ticketTypeValues": {
+    "incident": [
+      "Incident"
+    ],
+    "request": [
+      "Demande",
+      "Demande de service"
+    ]
+  },
+  "locationPolicy": {
+    "keywords": [
+      "agence",
+      "chantier",
+      "batiment",
+      "bât",
+      "bat",
+      "bureau",
+      "site",
+      "etage",
+      "télétravail",
+      "teletravail",
+      "domicile",
+      "siège",
+      "siege",
+      "dépôt",
+      "depot",
+      "atelier",
+      "salle",
+      "plateau",
+      "base vie"
+    ],
+    "patterns": [],
+    "knownSites": []
+  },
+  "phonePolicy": {
+    "allowFrench": true,
+    "allowInternational": true,
+    "allowInternalExtensions": false,
+    "internalExtensionPattern": "^\\d{4,5}$"
+  },
+  "equipmentPolicy": {
+    "allowNotApplicable": false,
+    "notApplicableValues": [
+      "Non applicable",
+      "N/A"
+    ],
+    "notApplicableTypes": [],
+    "patterns": []
+  },
+  "subjects": [
+    "Messagerie - Outlook",
+    "Accès distant - VPN",
+    "Impression",
+    "Poste de travail - Matériel",
+    "Poste de travail - Système",
+    "Réseau - Wi-Fi et connectivité",
+    "Compte et mot de passe",
+    "Applications métier",
+    "Téléphonie mobile",
+    "Collaboration - Teams",
+    "Logiciel - Demande d'installation",
+    "Accès - Demande d'accès",
+    "Matériel - Demande de matériel",
+    "Information - Demande d'information"
+  ],
+  "categories": [
+    {
+      "name": "Logiciel",
+      "subcategories": [
+        "Bureautique",
+        "Messagerie",
+        "Application métier",
+        "Système d'exploitation"
+      ]
+    },
+    {
+      "name": "Matériel",
+      "subcategories": [
+        "Poste de travail",
+        "Imprimante",
+        "Téléphone",
+        "Périphérique"
+      ]
+    },
+    {
+      "name": "Réseau",
+      "subcategories": [
+        "VPN",
+        "Wi-Fi",
+        "Réseau filaire",
+        "Internet"
+      ]
+    },
+    {
+      "name": "Compte et accès",
+      "subcategories": [
+        "Mot de passe",
+        "Verrouillage",
+        "Droits"
+      ]
+    },
+    {
+      "name": "Panne matérielle",
+      "subcategories": [
+        "Poste de travail",
+        "Imprimante",
+        "Téléphone"
+      ],
+      "expectedType": "INCIDENT"
+    },
+    {
+      "name": "Demande de logiciel",
+      "subcategories": [
+        "Installation",
+        "Licence"
+      ],
+      "expectedType": "DEMANDE"
+    },
+    {
+      "name": "Demande d'accès",
+      "subcategories": [
+        "Application",
+        "Dossier partagé",
+        "Groupe Active Directory"
+      ],
+      "expectedType": "DEMANDE"
+    },
+    {
+      "name": "Demande de matériel",
+      "subcategories": [
+        "Poste de travail",
+        "Téléphone",
+        "Périphérique"
+      ],
+      "expectedType": "DEMANDE"
+    },
+    {
+      "name": "Demande d'information",
+      "subcategories": [
+        "Procédure",
+        "Utilisation"
+      ],
+      "expectedType": "DEMANDE"
+    }
+  ],
+  "assignmentGroups": [
+    "N1 - Centre de services",
+    "N2 - Support de proximité",
+    "N2 - Applications",
+    "N3 - Infrastructure",
+    "N3 - Réseau et sécurité",
+    "N3 - Messagerie et collaboration"
+  ],
+  "rules": [
+    {
+      "id": "dmb-title",
+      "name": "Titre explicite et cohérent",
+      "description": "Référentiel de qualification DMB avant escalade.",
+      "enabled": true,
+      "severity": "BLOCKER",
+      "uncertainSeverity": "WARNING",
+      "criterion": "title",
+      "conditions": {
+        "actions": [
+          "escalate",
+          "transfer"
+        ],
+        "ticketTypes": [],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "check": {
+        "type": "quality",
+        "field": "title",
+        "analyzer": "title"
+      },
+      "message": "Le titre doit être renseigné, explicite, synthétique, professionnel et cohérent avec la description.",
+      "fixHint": "Ex. : « Outlook — Impossible d'envoyer ou de recevoir des messages ».",
+      "guidelineIds": [
+        "g-referentiel"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "dmb-location",
+      "name": "Localisation de l'utilisateur",
+      "description": "Référentiel de qualification DMB avant escalade.",
+      "enabled": true,
+      "severity": "BLOCKER",
+      "uncertainSeverity": "WARNING",
+      "criterion": "location",
+      "conditions": {
+        "actions": [
+          "escalate",
+          "transfer"
+        ],
+        "ticketTypes": [],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "check": {
+        "type": "quality",
+        "field": "location",
+        "analyzer": "location"
+      },
+      "message": "La localisation de l'utilisateur doit être renseignée (agence, chantier, bâtiment, bureau, site ou télétravail).",
+      "fixHint": "Demander à l'utilisateur où il se trouve.",
+      "guidelineIds": [
+        "g-referentiel"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "dmb-callbackNumber",
+      "name": "Numéro de rappel",
+      "description": "Référentiel de qualification DMB avant escalade.",
+      "enabled": true,
+      "severity": "BLOCKER",
+      "uncertainSeverity": "WARNING",
+      "criterion": "callbackNumber",
+      "conditions": {
+        "actions": [
+          "escalate",
+          "transfer"
+        ],
+        "ticketTypes": [],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "check": {
+        "type": "quality",
+        "field": "callbackNumber",
+        "analyzer": "phone"
+      },
+      "message": "Un numéro permettant de recontacter l'utilisateur doit être renseigné au format valide.",
+      "fixHint": "Demander un numéro de rappel direct (format français ou international).",
+      "guidelineIds": [
+        "g-referentiel"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "dmb-equipment",
+      "name": "Matériel concerné",
+      "description": "Référentiel de qualification DMB avant escalade.",
+      "enabled": true,
+      "severity": "BLOCKER",
+      "uncertainSeverity": "WARNING",
+      "criterion": "equipment",
+      "conditions": {
+        "actions": [
+          "escalate",
+          "transfer"
+        ],
+        "ticketTypes": [],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "check": {
+        "type": "quality",
+        "field": "equipment",
+        "analyzer": "equipment"
+      },
+      "message": "Le matériel concerné doit être identifié (nom du poste, identifiant, type d'équipement).",
+      "fixHint": "Relever le nom du poste ou l'identifiant de l'équipement.",
+      "guidelineIds": [
+        "g-referentiel"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "dmb-context",
+      "name": "Contexte de l'incident",
+      "description": "Référentiel de qualification DMB avant escalade.",
+      "enabled": true,
+      "severity": "BLOCKER",
+      "uncertainSeverity": "WARNING",
+      "criterion": "context",
+      "conditions": {
+        "actions": [
+          "escalate",
+          "transfer"
+        ],
+        "ticketTypes": [],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "check": {
+        "type": "quality",
+        "field": "context",
+        "analyzer": "context"
+      },
+      "message": "Les circonstances du problème ou du besoin doivent être renseignées.",
+      "fixHint": "Préciser depuis quand, dans quelles circonstances, changement récent, nombre d'utilisateurs concernés.",
+      "guidelineIds": [
+        "g-referentiel"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "dmb-description",
+      "name": "Description précise",
+      "description": "Référentiel de qualification DMB avant escalade.",
+      "enabled": true,
+      "severity": "BLOCKER",
+      "uncertainSeverity": "WARNING",
+      "criterion": "description",
+      "conditions": {
+        "actions": [
+          "escalate",
+          "transfer"
+        ],
+        "ticketTypes": [],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "check": {
+        "type": "quality",
+        "field": "description",
+        "analyzer": "description"
+      },
+      "message": "La description doit permettre de comprendre précisément le besoin ou le dysfonctionnement.",
+      "fixHint": "Décrire le comportement observé, le comportement attendu, le message d'erreur et l'impact.",
+      "guidelineIds": [
+        "g-referentiel"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "dmb-tasks",
+      "name": "Tâches réalisées",
+      "description": "Référentiel de qualification DMB avant escalade.",
+      "enabled": true,
+      "severity": "BLOCKER",
+      "uncertainSeverity": "WARNING",
+      "criterion": "tasks",
+      "conditions": {
+        "actions": [
+          "escalate",
+          "transfer"
+        ],
+        "ticketTypes": [],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "check": {
+        "type": "quality",
+        "field": "tasks",
+        "analyzer": "tasks"
+      },
+      "message": "Les manipulations et vérifications réalisées par le technicien doivent être renseignées.",
+      "fixHint": "Lister les actions effectivement réalisées (ex. : redémarrage du poste, vérification de la connectivité).",
+      "guidelineIds": [
+        "g-referentiel"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "dmb-analysis",
+      "name": "Analyse de l'incident",
+      "description": "Référentiel de qualification DMB avant escalade.",
+      "enabled": true,
+      "severity": "BLOCKER",
+      "uncertainSeverity": "WARNING",
+      "criterion": "analysis",
+      "conditions": {
+        "actions": [
+          "escalate",
+          "transfer"
+        ],
+        "ticketTypes": [],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "check": {
+        "type": "quality",
+        "field": "analysis",
+        "analyzer": "analysis"
+      },
+      "message": "Les conclusions des investigations doivent être renseignées.",
+      "fixHint": "Indiquer les résultats des manipulations, hypothèses vérifiées, causes identifiées et situation actuelle.",
+      "guidelineIds": [
+        "g-referentiel"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "dmb-subject",
+      "name": "Sujet cohérent",
+      "description": "Référentiel de qualification DMB avant escalade.",
+      "enabled": true,
+      "severity": "BLOCKER",
+      "uncertainSeverity": "WARNING",
+      "criterion": "subject",
+      "conditions": {
+        "actions": [
+          "escalate",
+          "transfer"
+        ],
+        "ticketTypes": [],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "check": {
+        "type": "quality",
+        "field": "subject",
+        "analyzer": "subject"
+      },
+      "message": "Le sujet doit être renseigné et cohérent avec le contenu du ticket.",
+      "fixHint": "Sélectionner le sujet du référentiel correspondant au contenu du ticket.",
+      "guidelineIds": [
+        "g-referentiel"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "dmb-classification",
+      "name": "Cohérence Incident / Demande",
+      "description": "Compare le type sélectionné au type recommandé par le moteur de classification.",
+      "enabled": true,
+      "severity": "BLOCKER",
+      "uncertainSeverity": "WARNING",
+      "conditions": {
+        "actions": [
+          "escalate",
+          "transfer"
+        ],
+        "ticketTypes": [],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "check": {
+        "type": "classification"
+      },
+      "message": "Le type de ticket doit être cohérent avec son contenu (incident ou demande).",
+      "fixHint": "Corriger le type du ticket ou confirmer explicitement la qualification actuelle.",
+      "guidelineIds": [
+        "g-classification"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "dmb-category-type",
+      "name": "Cohérence catégorie / type",
+      "description": "Vérifie que la catégorie choisie correspond au type de ticket.",
+      "enabled": true,
+      "severity": "WARNING",
+      "uncertainSeverity": "WARNING",
+      "conditions": {
+        "actions": [
+          "escalate",
+          "transfer"
+        ],
+        "ticketTypes": [],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "check": {
+        "type": "consistency",
+        "kind": "categoryType"
+      },
+      "message": "La catégorie doit correspondre au type de ticket.",
+      "fixHint": "Choisir une catégorie adaptée au type du ticket.",
+      "guidelineIds": [],
+      "exceptions": []
+    },
+    {
+      "id": "dmb-assignment-group",
+      "name": "Groupe d'affectation renseigné",
+      "description": "Le groupe destinataire doit être renseigné lors d'un transfert.",
+      "enabled": true,
+      "severity": "BLOCKER",
+      "uncertainSeverity": "WARNING",
+      "conditions": {
+        "actions": [
+          "transfer"
+        ],
+        "ticketTypes": [],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "check": {
+        "type": "required",
+        "field": "assignmentGroup"
+      },
+      "message": "Le groupe d'affectation doit être renseigné avant un transfert.",
+      "fixHint": "Sélectionner le groupe destinataire.",
+      "guidelineIds": [
+        "g-groupes"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "dmb-p1-ack",
+      "name": "Consigne d'escalade P1",
+      "description": "Toute escalade d'un ticket critique nécessite la prise en compte de la consigne P1.",
+      "enabled": true,
+      "severity": "BLOCKER",
+      "uncertainSeverity": "WARNING",
+      "conditions": {
+        "actions": [
+          "escalate",
+          "transfer"
+        ],
+        "ticketTypes": [],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [
+          "P1 - Critique"
+        ],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "check": {
+        "type": "acknowledgement",
+        "guidelineId": "g-p1"
+      },
+      "message": "Consigne P1 à consulter avant escalade.",
+      "fixHint": "Ouvrir l'onglet Consignes et valider la consigne P1.",
+      "guidelineIds": [
+        "g-p1"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "dmb-error-message",
+      "name": "Message d'erreur relevé",
+      "description": "Recommandation : relever le message d'erreur lorsqu'il existe.",
+      "enabled": true,
+      "severity": "INFO",
+      "uncertainSeverity": "INFO",
+      "conditions": {
+        "actions": [
+          "escalate",
+          "transfer"
+        ],
+        "ticketTypes": [
+          "INCIDENT"
+        ],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [],
+        "assignmentGroups": [],
+        "fields": [
+          {
+            "field": "description",
+            "op": "matches",
+            "value": "erreur|error"
+          }
+        ]
+      },
+      "check": {
+        "type": "pattern",
+        "field": "description",
+        "pattern": "[«\"“'].{4,}[»\"”']|code\\s*:?\\s*\\w*\\d|0x[0-9a-f]+|erreur\\s*:",
+        "flags": "i"
+      },
+      "message": "Le texte exact du message d'erreur devrait figurer dans la description.",
+      "fixHint": "Recopier le message d'erreur entre guillemets.",
+      "guidelineIds": [],
+      "exceptions": []
+    }
+  ],
+  "guidelines": [
+    {
+      "id": "g-referentiel",
+      "title": "Référentiel de qualification DMB avant escalade",
+      "kind": "escalation",
+      "enabled": true,
+      "scope": {
+        "actions": [],
+        "ticketTypes": [],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "content": "Avant toute escalade ou tout transfert, les neuf éléments suivants doivent être renseignés et exploitables :\n1. Titre explicite et cohérent avec la description\n2. Localisation de l'utilisateur\n3. Numéro de rappel\n4. Matériel concerné\n5. Contexte de l'incident\n6. Description précise\n7. Tâches réalisées\n8. Analyse de l'incident\n9. Sujet cohérent\nToute exception doit être explicitement configurée et validée."
+    },
+    {
+      "id": "g-classification",
+      "title": "Distinguer incident et demande",
+      "kind": "classification",
+      "enabled": true,
+      "scope": {
+        "actions": [],
+        "ticketTypes": [],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "content": "Incident : interruption non planifiée ou dégradation d'un service existant (ex. : Outlook ne fonctionne plus).\nDemande : besoin de service, d'information, d'accès, de matériel ou de prestation (ex. : installation d'un nouveau logiciel).\nEn cas de doute, vérifier si le service fonctionnait auparavant pour l'utilisateur."
+    },
+    {
+      "id": "g-p1",
+      "title": "Escalade d'un ticket critique (P1)",
+      "kind": "escalation",
+      "enabled": true,
+      "scope": {
+        "actions": [],
+        "ticketTypes": [],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [
+          "P1 - Critique"
+        ],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "content": "Pour toute escalade d'un ticket P1 : prévenir immédiatement le Team Leader, indiquer le nombre d'utilisateurs impactés et l'impact sur l'activité, puis suivre la procédure de gestion des incidents majeurs."
+    },
+    {
+      "id": "g-mdp",
+      "title": "Sécurité : mots de passe",
+      "kind": "procedure",
+      "enabled": true,
+      "scope": {
+        "actions": [],
+        "ticketTypes": [],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "content": "Ne jamais demander, noter ou transmettre le mot de passe d'un utilisateur, y compris dans le ticket ou les commentaires."
+    },
+    {
+      "id": "g-groupes",
+      "title": "Choix du groupe d'affectation",
+      "kind": "group",
+      "enabled": true,
+      "scope": {
+        "actions": [
+          "transfer"
+        ],
+        "ticketTypes": [],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "content": "Transférer vers le groupe correspondant au périmètre identifié lors de l'analyse. En cas de doute, consulter le Team Leader avant transfert."
+    },
+    {
+      "id": "g-tpl-incident",
+      "title": "Modèle de qualification — Incident",
+      "kind": "template",
+      "enabled": true,
+      "scope": {
+        "actions": [],
+        "ticketTypes": [
+          "INCIDENT"
+        ],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "content": "Description : [symptôme observé] depuis [moment]. [Message d'erreur exact].\nImpact : [impact sur l'activité, nombre d'utilisateurs].\nTâches : [manipulations réalisées].\nAnalyse : [résultats, hypothèses, situation actuelle]."
+    },
+    {
+      "id": "g-tpl-demande",
+      "title": "Modèle de qualification — Demande",
+      "kind": "template",
+      "enabled": true,
+      "scope": {
+        "actions": [],
+        "ticketTypes": [
+          "DEMANDE"
+        ],
+        "categories": [],
+        "subcategories": [],
+        "subjects": [],
+        "priorities": [],
+        "assignmentGroups": [],
+        "fields": []
+      },
+      "content": "Besoin : [ce que l'utilisateur demande].\nJustification : [objectif, contexte].\nValidation : [validation hiérarchique le cas échéant].\nTâches : [vérifications réalisées]."
+    }
+  ],
+  "playbooks": [
+    {
+      "id": "pb-messagerie",
+      "name": "Messagerie Outlook",
+      "triggers": [
+        "outlook",
+        "messagerie",
+        "\\bmails?\\b",
+        "courriel",
+        "boite (mail|aux lettres)",
+        "exchange"
+      ],
+      "subjectHint": "Messagerie - Outlook",
+      "titleLabel": "Outlook",
+      "questions": [
+        {
+          "id": "since",
+          "text": "Depuis quand le problème est-il présent ?",
+          "answeredBy": [
+            "depuis",
+            "ce matin",
+            "hier",
+            "aujourd'hui",
+            "\\d{1,2}h"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "before",
+          "text": "Outlook fonctionnait-il normalement auparavant ?",
+          "answeredBy": [
+            "fonctionnait",
+            "marchait",
+            "auparavant",
+            "habituellement",
+            "avant",
+            "ne .*plus",
+            "jamais fonctionne"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "error",
+          "text": "Un message d'erreur s'affiche-t-il ? Lequel ?",
+          "answeredBy": [
+            "message d'erreur",
+            "code d'erreur",
+            "erreur\\s*:",
+            "[«\"“].{4,}[»\"”]",
+            "aucun message",
+            "pas de message"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "sendrecv",
+          "text": "Le problème concerne-t-il l'envoi, la réception ou l'ouverture d'Outlook ?",
+          "answeredBy": [
+            "envoi",
+            "envoyer",
+            "reception",
+            "recevoir",
+            "ouvrir",
+            "ouverture",
+            "demarr"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "webmail",
+          "text": "Le webmail (Outlook sur le web) fonctionne-t-il ?",
+          "answeredBy": [
+            "webmail",
+            "outlook web",
+            "owa",
+            "navigateur"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "scope",
+          "text": "D'autres utilisateurs sont-ils concernés ?",
+          "answeredBy": [
+            "plusieurs utilisateurs",
+            "autres utilisateurs",
+            "collegues",
+            "seul utilisateur",
+            "uniquement (lui|elle|l'utilisateur)",
+            "toute l'agence",
+            "tout le site",
+            "personne d'autre"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "poste",
+          "text": "Quel est le poste concerné ?",
+          "answeredBy": [],
+          "onlyFor": [],
+          "answeredByField": "equipment"
+        }
+      ],
+      "suggestedTasks": [
+        "Vérifier l'état de la connexion Outlook (barre d'état)",
+        "Tester l'accès au webmail",
+        "Redémarrer Outlook en mode sans échec (outlook.exe /safe)",
+        "Vérifier l'espace disponible de la boîte aux lettres",
+        "Vérifier la connectivité réseau du poste"
+      ],
+      "ticketTypes": [
+        "INCIDENT"
+      ]
+    },
+    {
+      "id": "pb-vpn",
+      "name": "Accès distant VPN",
+      "triggers": [
+        "\\bvpn\\b",
+        "acces distant",
+        "forticlient",
+        "globalprotect",
+        "anyconnect"
+      ],
+      "subjectHint": "Accès distant - VPN",
+      "titleLabel": "VPN",
+      "questions": [
+        {
+          "id": "before",
+          "text": "Le VPN fonctionnait-il auparavant ?",
+          "answeredBy": [
+            "fonctionnait",
+            "marchait",
+            "auparavant",
+            "habituellement",
+            "avant",
+            "ne .*plus",
+            "jamais fonctionne"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "since",
+          "text": "Depuis quand le problème est-il présent ?",
+          "answeredBy": [
+            "depuis",
+            "ce matin",
+            "hier",
+            "aujourd'hui",
+            "\\d{1,2}h"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "error",
+          "text": "Quel est le message d'erreur ?",
+          "answeredBy": [
+            "message d'erreur",
+            "code d'erreur",
+            "erreur\\s*:",
+            "[«\"“].{4,}[»\"”]",
+            "aucun message",
+            "pas de message"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "internet",
+          "text": "L'utilisateur dispose-t-il d'une connexion Internet fonctionnelle ?",
+          "answeredBy": [
+            "internet (fonctionne|ok|disponible)",
+            "acces internet",
+            "navigue",
+            "connexion internet",
+            "box",
+            "partage de connexion",
+            "4g",
+            "wifi"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "poste",
+          "text": "Quel est le poste concerné ?",
+          "answeredBy": [],
+          "onlyFor": [],
+          "answeredByField": "equipment"
+        },
+        {
+          "id": "checks",
+          "text": "Quelles vérifications ont été réalisées ?",
+          "answeredBy": [],
+          "onlyFor": [],
+          "answeredByField": "tasks"
+        },
+        {
+          "id": "results",
+          "text": "Quels sont les résultats de ces vérifications ?",
+          "answeredBy": [],
+          "onlyFor": [],
+          "answeredByField": "analysis"
+        }
+      ],
+      "suggestedTasks": [
+        "Vérifier la connexion Internet de l'utilisateur (navigation sur un site public)",
+        "Vérifier la version du client VPN",
+        "Redémarrer le client VPN",
+        "Vérifier la date et l'heure du poste",
+        "Vérifier que le compte n'est pas verrouillé"
+      ],
+      "ticketTypes": [
+        "INCIDENT"
+      ]
+    },
+    {
+      "id": "pb-impression",
+      "name": "Impression",
+      "triggers": [
+        "imprimante",
+        "impression",
+        "imprimer",
+        "copieur",
+        "multifonction"
+      ],
+      "subjectHint": "Impression",
+      "titleLabel": "Impression",
+      "questions": [
+        {
+          "id": "printer",
+          "text": "Quelle imprimante est concernée (nom, emplacement) ?",
+          "answeredBy": [
+            "imprimante [a-z0-9-]{3,}",
+            "prn",
+            "mfp",
+            "copieur [a-z0-9]"
+          ],
+          "onlyFor": [],
+          "answeredByField": "equipment"
+        },
+        {
+          "id": "error",
+          "text": "Un message s'affiche-t-il sur le poste ou l'imprimante ?",
+          "answeredBy": [
+            "message d'erreur",
+            "code d'erreur",
+            "erreur\\s*:",
+            "[«\"“].{4,}[»\"”]",
+            "aucun message",
+            "pas de message"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "scope",
+          "text": "D'autres utilisateurs parviennent-ils à imprimer ?",
+          "answeredBy": [
+            "plusieurs utilisateurs",
+            "autres utilisateurs",
+            "collegues",
+            "seul utilisateur",
+            "uniquement (lui|elle|l'utilisateur)",
+            "toute l'agence",
+            "tout le site",
+            "personne d'autre"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "since",
+          "text": "Depuis quand le problème est-il présent ?",
+          "answeredBy": [
+            "depuis",
+            "ce matin",
+            "hier",
+            "aujourd'hui",
+            "\\d{1,2}h"
+          ],
+          "onlyFor": []
+        }
+      ],
+      "suggestedTasks": [
+        "Vérifier l'état de l'imprimante (papier, toner, bourrage, écran)",
+        "Vérifier la file d'attente d'impression",
+        "Tester l'impression depuis un autre poste",
+        "Vérifier la connexion réseau de l'imprimante"
+      ],
+      "ticketTypes": [
+        "INCIDENT"
+      ]
+    },
+    {
+      "id": "pb-poste",
+      "name": "Poste de travail",
+      "triggers": [
+        "ne demarre",
+        "demarrage",
+        "ecran (noir|bleu)",
+        "\\bpc\\b",
+        "ordinateur",
+        "portable",
+        "lent",
+        "lenteur",
+        "plante",
+        "fige"
+      ],
+      "subjectHint": "Poste de travail - Système",
+      "titleLabel": "Poste de travail",
+      "questions": [
+        {
+          "id": "poste",
+          "text": "Quel est le nom du poste concerné ?",
+          "answeredBy": [],
+          "onlyFor": [],
+          "answeredByField": "equipment"
+        },
+        {
+          "id": "since",
+          "text": "Depuis quand le problème est-il présent ?",
+          "answeredBy": [
+            "depuis",
+            "ce matin",
+            "hier",
+            "aujourd'hui",
+            "\\d{1,2}h"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "change",
+          "text": "Un changement récent est-il intervenu (mise à jour, installation, déplacement) ?",
+          "answeredBy": [
+            "changement",
+            "mise a jour",
+            "mis a jour",
+            "nouveau poste",
+            "demenagement",
+            "installation recente",
+            "aucun changement",
+            "rien n'a change"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "intermit",
+          "text": "Le problème est-il permanent ou intermittent ?",
+          "answeredBy": [
+            "intermittent",
+            "permanent",
+            "par moments",
+            "de temps en temps",
+            "systematique",
+            "a chaque",
+            "tout le temps",
+            "aleatoire"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "error",
+          "text": "Un message d'erreur s'affiche-t-il ?",
+          "answeredBy": [
+            "message d'erreur",
+            "code d'erreur",
+            "erreur\\s*:",
+            "[«\"“].{4,}[»\"”]",
+            "aucun message",
+            "pas de message"
+          ],
+          "onlyFor": []
+        }
+      ],
+      "suggestedTasks": [
+        "Redémarrer le poste",
+        "Vérifier les voyants et l'alimentation",
+        "Vérifier l'espace disque disponible",
+        "Vérifier les mises à jour récentes",
+        "Démarrer en mode sans échec si nécessaire"
+      ],
+      "ticketTypes": [
+        "INCIDENT"
+      ]
+    },
+    {
+      "id": "pb-reseau",
+      "name": "Réseau et connectivité",
+      "triggers": [
+        "reseau",
+        "wifi",
+        "wi-fi",
+        "internet",
+        "connexion (reseau|internet)",
+        "cable",
+        "pas de connexion"
+      ],
+      "subjectHint": "Réseau - Wi-Fi et connectivité",
+      "titleLabel": "Réseau",
+      "questions": [
+        {
+          "id": "scope",
+          "text": "D'autres utilisateurs du site sont-ils concernés ?",
+          "answeredBy": [
+            "plusieurs utilisateurs",
+            "autres utilisateurs",
+            "collegues",
+            "seul utilisateur",
+            "uniquement (lui|elle|l'utilisateur)",
+            "toute l'agence",
+            "tout le site",
+            "personne d'autre"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "type",
+          "text": "La connexion est-elle filaire ou Wi-Fi ?",
+          "answeredBy": [
+            "filaire",
+            "cable",
+            "wifi",
+            "wi-fi",
+            "ethernet"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "since",
+          "text": "Depuis quand le problème est-il présent ?",
+          "answeredBy": [
+            "depuis",
+            "ce matin",
+            "hier",
+            "aujourd'hui",
+            "\\d{1,2}h"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "intermit",
+          "text": "La coupure est-elle permanente ou intermittente ?",
+          "answeredBy": [
+            "intermittent",
+            "permanent",
+            "par moments",
+            "de temps en temps",
+            "systematique",
+            "a chaque",
+            "tout le temps",
+            "aleatoire"
+          ],
+          "onlyFor": []
+        }
+      ],
+      "suggestedTasks": [
+        "Vérifier le câble réseau ou la connexion Wi-Fi",
+        "Exécuter ipconfig /all et relever l'adresse IP",
+        "Tester un ping vers la passerelle",
+        "Vérifier si d'autres utilisateurs du site sont impactés"
+      ],
+      "ticketTypes": [
+        "INCIDENT"
+      ]
+    },
+    {
+      "id": "pb-compte",
+      "name": "Compte et mot de passe",
+      "triggers": [
+        "mot de passe",
+        "\\bmdp\\b",
+        "compte (bloque|verrouille|expire)",
+        "verrouill",
+        "identifiant",
+        "session"
+      ],
+      "subjectHint": "Compte et mot de passe",
+      "titleLabel": "Compte",
+      "questions": [
+        {
+          "id": "account",
+          "text": "Quel est l'identifiant du compte concerné (sans jamais demander le mot de passe) ?",
+          "answeredBy": [
+            "identifiant",
+            "login",
+            "compte [a-z.]+"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "error",
+          "text": "Quel message s'affiche lors de la connexion ?",
+          "answeredBy": [
+            "message d'erreur",
+            "code d'erreur",
+            "erreur\\s*:",
+            "[«\"“].{4,}[»\"”]",
+            "aucun message",
+            "pas de message"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "app",
+          "text": "Sur quelle application ou quel service le problème survient-il ?",
+          "answeredBy": [
+            "windows",
+            "session",
+            "outlook",
+            "vpn",
+            "application",
+            "teams",
+            "portail"
+          ],
+          "onlyFor": []
+        }
+      ],
+      "suggestedTasks": [
+        "Vérifier l'état du compte (verrouillé, expiré, désactivé)",
+        "Vérifier l'identité de l'utilisateur selon la procédure",
+        "Ne jamais demander ni noter le mot de passe de l'utilisateur"
+      ],
+      "ticketTypes": []
+    },
+    {
+      "id": "pb-teams",
+      "name": "Teams et collaboration",
+      "triggers": [
+        "teams",
+        "reunion en ligne",
+        "visioconference"
+      ],
+      "subjectHint": "Collaboration - Teams",
+      "titleLabel": "Teams",
+      "questions": [
+        {
+          "id": "since",
+          "text": "Depuis quand le problème est-il présent ?",
+          "answeredBy": [
+            "depuis",
+            "ce matin",
+            "hier",
+            "aujourd'hui",
+            "\\d{1,2}h"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "what",
+          "text": "Le problème concerne-t-il la conversation, les appels, les réunions ou le partage ?",
+          "answeredBy": [
+            "conversation",
+            "chat",
+            "appel",
+            "reunion",
+            "partage",
+            "micro",
+            "camera",
+            "son"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "web",
+          "text": "Teams fonctionne-t-il dans le navigateur ?",
+          "answeredBy": [
+            "navigateur",
+            "teams web",
+            "version web"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "scope",
+          "text": "D'autres utilisateurs sont-ils concernés ?",
+          "answeredBy": [
+            "plusieurs utilisateurs",
+            "autres utilisateurs",
+            "collegues",
+            "seul utilisateur",
+            "uniquement (lui|elle|l'utilisateur)",
+            "toute l'agence",
+            "tout le site",
+            "personne d'autre"
+          ],
+          "onlyFor": []
+        }
+      ],
+      "suggestedTasks": [
+        "Redémarrer Teams",
+        "Tester Teams en version web",
+        "Vérifier les périphériques audio sélectionnés",
+        "Vider le cache Teams selon la procédure"
+      ],
+      "ticketTypes": [
+        "INCIDENT"
+      ]
+    },
+    {
+      "id": "pb-logiciel-demande",
+      "name": "Demande de logiciel",
+      "triggers": [
+        "install(er|ation)",
+        "logiciel",
+        "licence",
+        "visio\\b",
+        "project",
+        "autocad",
+        "acrobat"
+      ],
+      "subjectHint": "Logiciel - Demande d'installation",
+      "titleLabel": "Demande d'installation",
+      "questions": [
+        {
+          "id": "software",
+          "text": "Quel logiciel (et quelle version) est demandé ?",
+          "answeredBy": [
+            "installer [a-z]",
+            "installation (de|d'|du) [a-z]",
+            "logiciel [a-z]"
+          ],
+          "onlyFor": [
+            "DEMANDE"
+          ]
+        },
+        {
+          "id": "already",
+          "text": "Le logiciel était-il déjà installé et fonctionnel sur le poste ?",
+          "answeredBy": [
+            "deja installe",
+            "jamais installe",
+            "nouvelle installation",
+            "pas installe",
+            "n'a jamais",
+            "nouveau logiciel",
+            "fonctionnait",
+            "ne .*plus"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "validation",
+          "text": "La demande a-t-elle été validée par le responsable hiérarchique si la procédure l'exige ?",
+          "answeredBy": [
+            "valid",
+            "accord",
+            "approuv",
+            "responsable",
+            "manager"
+          ],
+          "onlyFor": [
+            "DEMANDE"
+          ]
+        },
+        {
+          "id": "poste",
+          "text": "Sur quel poste le logiciel doit-il être installé ?",
+          "answeredBy": [],
+          "onlyFor": [],
+          "answeredByField": "equipment"
+        }
+      ],
+      "suggestedTasks": [
+        "Vérifier la disponibilité du logiciel dans le catalogue",
+        "Vérifier la disponibilité d'une licence",
+        "Collecter la validation hiérarchique si requise"
+      ],
+      "ticketTypes": [
+        "DEMANDE"
+      ]
+    },
+    {
+      "id": "pb-acces-demande",
+      "name": "Demande d'accès",
+      "triggers": [
+        "acces a",
+        "acceder",
+        "droits?",
+        "habilitation",
+        "groupe (ad|active directory)",
+        "dossier partage"
+      ],
+      "subjectHint": "Accès - Demande d'accès",
+      "titleLabel": "Accès",
+      "questions": [
+        {
+          "id": "before",
+          "text": "L'utilisateur disposait-il déjà de cet accès auparavant ?",
+          "answeredBy": [
+            "fonctionnait",
+            "marchait",
+            "auparavant",
+            "habituellement",
+            "avant",
+            "ne .*plus",
+            "jamais fonctionne",
+            "jamais",
+            "nouvel acces",
+            "nouveau"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "resource",
+          "text": "Quelle ressource ou application est concernée ?",
+          "answeredBy": [
+            "application",
+            "dossier",
+            "groupe",
+            "partage",
+            "sharepoint",
+            "portail"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "validation",
+          "text": "La demande d'accès est-elle validée par le responsable de la ressource ?",
+          "answeredBy": [
+            "valid",
+            "accord",
+            "approuv",
+            "responsable",
+            "manager"
+          ],
+          "onlyFor": [
+            "DEMANDE"
+          ]
+        }
+      ],
+      "suggestedTasks": [
+        "Vérifier les droits actuels de l'utilisateur",
+        "Identifier le propriétaire de la ressource",
+        "Collecter la validation requise"
+      ],
+      "ticketTypes": [
+        "DEMANDE"
+      ]
+    },
+    {
+      "id": "pb-materiel-demande",
+      "name": "Demande de matériel",
+      "triggers": [
+        "commande",
+        "nouvel? (ecran|poste|pc|telephone|clavier|souris|casque)",
+        "besoin d'un",
+        "demande de materiel"
+      ],
+      "subjectHint": "Matériel - Demande de matériel",
+      "titleLabel": "Demande de matériel",
+      "questions": [
+        {
+          "id": "what",
+          "text": "Quel matériel est demandé et en quelle quantité ?",
+          "answeredBy": [
+            "ecran",
+            "poste",
+            "pc",
+            "telephone",
+            "clavier",
+            "souris",
+            "casque",
+            "station",
+            "dock"
+          ],
+          "onlyFor": []
+        },
+        {
+          "id": "validation",
+          "text": "La demande est-elle validée par le responsable hiérarchique ?",
+          "answeredBy": [
+            "valid",
+            "accord",
+            "approuv",
+            "responsable",
+            "manager"
+          ],
+          "onlyFor": [
+            "DEMANDE"
+          ]
+        },
+        {
+          "id": "delivery",
+          "text": "Où le matériel doit-il être livré ?",
+          "answeredBy": [],
+          "onlyFor": [],
+          "answeredByField": "location"
+        }
+      ],
+      "suggestedTasks": [
+        "Vérifier le catalogue de matériel",
+        "Collecter la validation hiérarchique"
+      ],
+      "ticketTypes": [
+        "DEMANDE"
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "key": "ticketNumber",
+      "selectors": [
+        "css:#sim-ticket-number",
+        "css:[data-sim-field=\"ticketNumber\"]"
+      ],
+      "frames": [],
+      "kind": "text",
+      "source": "simulator"
+    },
+    {
+      "key": "ticketType",
+      "selectors": [
+        "css:#sim-type",
+        "css:[data-sim-field=\"ticketType\"] input, [data-sim-field=\"ticketType\"] select, [data-sim-field=\"ticketType\"] textarea, [data-sim-field=\"ticketType\"] [contenteditable]",
+        "label:Type"
+      ],
+      "frames": [],
+      "kind": "auto",
+      "source": "simulator"
+    },
+    {
+      "key": "requester",
+      "selectors": [
+        "css:#sim-requester",
+        "css:[data-sim-field=\"requester\"] input, [data-sim-field=\"requester\"] select, [data-sim-field=\"requester\"] textarea, [data-sim-field=\"requester\"] [contenteditable]",
+        "label:Demandeur"
+      ],
+      "frames": [],
+      "kind": "auto",
+      "source": "simulator"
+    },
+    {
+      "key": "beneficiary",
+      "selectors": [
+        "css:#sim-beneficiary",
+        "css:[data-sim-field=\"beneficiary\"] input, [data-sim-field=\"beneficiary\"] select, [data-sim-field=\"beneficiary\"] textarea, [data-sim-field=\"beneficiary\"] [contenteditable]",
+        "label:Bénéficiaire"
+      ],
+      "frames": [],
+      "kind": "auto",
+      "source": "simulator"
+    },
+    {
+      "key": "title",
+      "selectors": [
+        "css:#sim-title",
+        "css:[data-sim-field=\"title\"] input, [data-sim-field=\"title\"] select, [data-sim-field=\"title\"] textarea, [data-sim-field=\"title\"] [contenteditable]",
+        "label:Titre"
+      ],
+      "frames": [],
+      "kind": "auto",
+      "source": "simulator"
+    },
+    {
+      "key": "location",
+      "selectors": [
+        "css:#sim-location",
+        "css:[data-sim-field=\"location\"] input, [data-sim-field=\"location\"] select, [data-sim-field=\"location\"] textarea, [data-sim-field=\"location\"] [contenteditable]",
+        "label:Localisation"
+      ],
+      "frames": [],
+      "kind": "auto",
+      "source": "simulator"
+    },
+    {
+      "key": "callbackNumber",
+      "selectors": [
+        "css:#sim-callback",
+        "css:[data-sim-field=\"callbackNumber\"] input, [data-sim-field=\"callbackNumber\"] select, [data-sim-field=\"callbackNumber\"] textarea, [data-sim-field=\"callbackNumber\"] [contenteditable]",
+        "label:Numéro de rappel"
+      ],
+      "frames": [],
+      "kind": "auto",
+      "source": "simulator"
+    },
+    {
+      "key": "equipment",
+      "selectors": [
+        "css:#sim-equipment",
+        "css:[data-sim-field=\"equipment\"] input, [data-sim-field=\"equipment\"] select, [data-sim-field=\"equipment\"] textarea, [data-sim-field=\"equipment\"] [contenteditable]",
+        "label:Matériel"
+      ],
+      "frames": [],
+      "kind": "auto",
+      "source": "simulator"
+    },
+    {
+      "key": "context",
+      "selectors": [
+        "css:#sim-context",
+        "css:[data-sim-field=\"context\"] input, [data-sim-field=\"context\"] select, [data-sim-field=\"context\"] textarea, [data-sim-field=\"context\"] [contenteditable]",
+        "label:Contexte"
+      ],
+      "frames": [],
+      "kind": "auto",
+      "source": "simulator"
+    },
+    {
+      "key": "description",
+      "selectors": [
+        "css:#sim-description",
+        "css:[data-sim-field=\"description\"] input, [data-sim-field=\"description\"] select, [data-sim-field=\"description\"] textarea, [data-sim-field=\"description\"] [contenteditable]",
+        "label:Description"
+      ],
+      "frames": [],
+      "kind": "richtext",
+      "source": "simulator"
+    },
+    {
+      "key": "tasks",
+      "selectors": [
+        "css:#sim-tasks",
+        "css:[data-sim-field=\"tasks\"] input, [data-sim-field=\"tasks\"] select, [data-sim-field=\"tasks\"] textarea, [data-sim-field=\"tasks\"] [contenteditable]",
+        "label:Tâches"
+      ],
+      "frames": [],
+      "kind": "auto",
+      "source": "simulator"
+    },
+    {
+      "key": "analysis",
+      "selectors": [
+        "css:#sim-analysis",
+        "css:[data-sim-field=\"analysis\"] input, [data-sim-field=\"analysis\"] select, [data-sim-field=\"analysis\"] textarea, [data-sim-field=\"analysis\"] [contenteditable]",
+        "label:Analyse"
+      ],
+      "frames": [],
+      "kind": "auto",
+      "source": "simulator"
+    },
+    {
+      "key": "subject",
+      "selectors": [
+        "css:#sim-subject",
+        "css:[data-sim-field=\"subject\"] input, [data-sim-field=\"subject\"] select, [data-sim-field=\"subject\"] textarea, [data-sim-field=\"subject\"] [contenteditable]",
+        "label:Sujet"
+      ],
+      "frames": [],
+      "kind": "auto",
+      "source": "simulator"
+    },
+    {
+      "key": "category",
+      "selectors": [
+        "css:#sim-category",
+        "css:[data-sim-field=\"category\"] input, [data-sim-field=\"category\"] select, [data-sim-field=\"category\"] textarea, [data-sim-field=\"category\"] [contenteditable]",
+        "label:Catégorie"
+      ],
+      "frames": [],
+      "kind": "auto",
+      "source": "simulator"
+    },
+    {
+      "key": "subcategory",
+      "selectors": [
+        "css:#sim-subcategory",
+        "css:[data-sim-field=\"subcategory\"] input, [data-sim-field=\"subcategory\"] select, [data-sim-field=\"subcategory\"] textarea, [data-sim-field=\"subcategory\"] [contenteditable]",
+        "label:Sous-catégorie"
+      ],
+      "frames": [],
+      "kind": "auto",
+      "source": "simulator"
+    },
+    {
+      "key": "status",
+      "selectors": [
+        "css:#sim-status",
+        "css:[data-sim-field=\"status\"] input, [data-sim-field=\"status\"] select, [data-sim-field=\"status\"] textarea, [data-sim-field=\"status\"] [contenteditable]",
+        "label:Statut"
+      ],
+      "frames": [],
+      "kind": "auto",
+      "source": "simulator"
+    },
+    {
+      "key": "priority",
+      "selectors": [
+        "css:#sim-priority",
+        "css:[data-sim-field=\"priority\"] input, [data-sim-field=\"priority\"] select, [data-sim-field=\"priority\"] textarea, [data-sim-field=\"priority\"] [contenteditable]",
+        "label:Priorité"
+      ],
+      "frames": [],
+      "kind": "auto",
+      "source": "simulator"
+    },
+    {
+      "key": "urgency",
+      "selectors": [
+        "css:#sim-urgency",
+        "css:[data-sim-field=\"urgency\"] input, [data-sim-field=\"urgency\"] select, [data-sim-field=\"urgency\"] textarea, [data-sim-field=\"urgency\"] [contenteditable]",
+        "label:Urgence"
+      ],
+      "frames": [],
+      "kind": "auto",
+      "source": "simulator"
+    },
+    {
+      "key": "impact",
+      "selectors": [
+        "css:#sim-impact",
+        "css:[data-sim-field=\"impact\"] input, [data-sim-field=\"impact\"] select, [data-sim-field=\"impact\"] textarea, [data-sim-field=\"impact\"] [contenteditable]",
+        "label:Impact"
+      ],
+      "frames": [],
+      "kind": "auto",
+      "source": "simulator"
+    },
+    {
+      "key": "assignmentGroup",
+      "selectors": [
+        "css:#sim-group",
+        "css:[data-sim-field=\"assignmentGroup\"] input, [data-sim-field=\"assignmentGroup\"] select, [data-sim-field=\"assignmentGroup\"] textarea, [data-sim-field=\"assignmentGroup\"] [contenteditable]",
+        "label:Groupe d'affectation"
+      ],
+      "frames": [],
+      "kind": "auto",
+      "source": "simulator"
+    },
+    {
+      "key": "comments",
+      "selectors": [
+        "css:#sim-comments",
+        "css:[data-sim-field=\"comments\"] input, [data-sim-field=\"comments\"] select, [data-sim-field=\"comments\"] textarea, [data-sim-field=\"comments\"] [contenteditable]",
+        "label:Commentaires"
+      ],
+      "frames": [],
+      "kind": "auto",
+      "source": "simulator"
+    }
+  ],
+  "actions": [
+    {
+      "key": "escalate",
+      "label": "Escalader",
+      "selectors": [
+        "css:#sim-btn-escalate",
+        "css:[data-sim-action=\"escalate\"]"
+      ],
+      "frames": [],
+      "intercept": true,
+      "source": "simulator"
+    },
+    {
+      "key": "transfer",
+      "label": "Transférer",
+      "selectors": [
+        "css:#sim-btn-transfer",
+        "css:[data-sim-action=\"transfer\"]"
+      ],
+      "frames": [],
+      "intercept": true,
+      "source": "simulator"
+    },
+    {
+      "key": "save",
+      "label": "Enregistrer",
+      "selectors": [
+        "css:#sim-btn-save",
+        "css:[data-sim-action=\"save\"]"
+      ],
+      "frames": [],
+      "intercept": false,
+      "source": "simulator"
+    }
+  ],
+  "derogation": {
+    "enabled": false,
+    "reasons": [
+      "Incident critique en cours (P1)",
+      "Utilisateur injoignable pour compléter la qualification",
+      "Instruction explicite du Team Leader"
+    ],
+    "requireJustification": true,
+    "requireManagerName": true,
+    "validityMinutes": 60
+  },
+  "retention": {
+    "statsDays": 90,
+    "auditDays": 180
+  },
+  "version": 1,
+  "updatedAt": "2026-12-16T00:00:00.000Z",
+  "notes": "Profil pilote. Les URL, sélecteurs, sujets, catégories et groupes fournis sont ceux du SIMULATEUR local et des valeurs de démonstration : ils doivent être remplacés par association visuelle et par le référentiel EasyVista réel de Demathieu Bard après inspection autorisée de son interface."
+}

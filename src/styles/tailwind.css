@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:host, .ig-root {
+  font-family: 'Segoe UI Variable', 'Segoe UI', Inter, system-ui, -apple-system, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes ig-fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.ig-fade-in { animation: ig-fade-in 180ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .ig-fade-in { animation: none; }
+  * { transition: none !important; }
+}
+.ig-scroll::-webkit-scrollbar { width: 8px; }
+.ig-scroll::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.35); border-radius: 8px; }
